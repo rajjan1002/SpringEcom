@@ -1,0 +1,29 @@
+
+
+services:
+  pgvector:
+    image: pgvector/pgvector:pg16
+    container_name: pgvector-db
+    environment:
+      POSTGRES_DB: vector_db
+      POSTGRES_USER: rajjan
+      POSTGRES_PASSWORD: rajjan
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build: .
+    container_name: spring-app
+    depends_on:
+      - pgvector
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://pgvector:5432/vector_db
+      SPRING_DATASOURCE_USERNAME: rajjan
+      SPRING_DATASOURCE_PASSWORD: rajjan
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:
