@@ -34,10 +34,11 @@ public class ChatBotService {
             System.out.println("USER QUERY: " + userQuery);
 
             // 🔹 Load prompt template
-            String promptStringTemplate = Files.readString(
-                    resourceLoader.getResource("classpath:prompts/chat-bot-rag-prompts")
-                            .getFile()
-                            .toPath()
+            String promptStringTemplate = new String(
+                    resourceLoader
+                            .getResource("classpath:prompts/chat-bot-rag-prompts.txt")
+                            .getInputStream()
+                            .readAllBytes()
             );
 
             // 🔹 Fetch semantic context
